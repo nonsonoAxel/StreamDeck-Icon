@@ -1,7 +1,8 @@
-// npm run installa [penumbra|classico]  ->  assegna le icone ai tasti del profilo "Axel".
+// npm run installa [penumbra|classico] [filtro]  ->  assegna le icone ai tasti del profilo "Axel".
+// Con il filtro cambia solo le immagini delle icone che lo contengono nel nome, titoli esclusi.
 // L'app Stream Deck deve essere chiusa: tiene il profilo in memoria e lo riscrive.
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),{execSync}=require('child_process'),sharp=require('sharp');
-const set=process.argv[2]||'penumbra',DIR=path.join(__dirname,'..','icone',set);
+const set=process.argv[2]||'penumbra',filtro=process.argv[3]||'',DIR=path.join(__dirname,'..','icone',set);
 const BASE=process.env.STREAMDECK_PROFILI||path.join(process.env.APPDATA,'Elgato','StreamDeck','ProfilesV3');
 const P=path.join(BASE,'BBA008C1-DD9A-463F-AADD-04D5F2F4147F.sdProfile','Profiles');
 const MAN={'0,0':'manopola_giochi','1,0':'manopola_chat_vocali','2,0':'manopola_browser','3,0':'manopola_musica'};
@@ -27,11 +28,11 @@ const MAPPA={
     const manopola=async nome=>metti(nome,'.png',await sharp(path.join(DIR,nome+'.png')).resize(48,48).png().toBuffer());
     const ctl=t=>{const x=m.Controllers.find(x=>x.Type===t);if(!x)throw Error(`${pag}: manca ${t}`);return x};
     for(const [k,ic] of Object.entries(c.tasti||{})){const a=ctl('Keypad').Actions[k];if(!a||a.States.length!==ic.length)throw Error(`${pag} ${k}: tasto cambiato, controlla la mappa`);
-      for(const [i,nome] of ic.entries()){const s=a.States[i];s.Image=await metti(nome,'.webp');if(s.ShowTitle)s.ShowTitle=false;n++}} // il titolo resta salvato, solo nascosto
-    for(const [k,nome] of Object.entries(c.manopole||{})){const a=ctl('Encoder').Actions[k];if(!a)throw Error(`${pag} manopola ${k}: manca`);a.Encoder={...a.Encoder,Icon:await manopola(nome)};n++;
+      for(const [i,nome] of ic.entries()){if(!nome.includes(filtro))continue;const s=a.States[i];s.Image=await metti(nome,'.webp');if(s.ShowTitle&&!filtro)s.ShowTitle=false;n++}} // il titolo resta salvato, solo nascosto
+    for(const [k,nome] of Object.entries(c.manopole||{})){if(!nome.includes(filtro))continue;const a=ctl('Encoder').Actions[k];if(!a)throw Error(`${pag} manopola ${k}: manca`);a.Encoder={...a.Encoder,Icon:await manopola(nome)};n++;
       for(const b of a.Actions||[]){const x=CANALE[b.Settings?.channelId];if(x)b.Encoder={...b.Encoder,Icon:await manopola(x)}}}
-    if(c.striscia&&fs.existsSync(path.join(DIR,'sfondo_striscia.png')))ctl('Encoder').Background=await metti('sfondo_striscia','.png');
-    lavori.push(()=>fs.writeFileSync(file,JSON.stringify(m)));
+    if(c.striscia&&'sfondo_striscia'.includes(filtro)&&fs.existsSync(path.join(DIR,'sfondo_striscia.png')))ctl('Encoder').Background=await metti('sfondo_striscia','.png');
+    if(Object.keys(fatti).length)lavori.push(()=>fs.writeFileSync(file,JSON.stringify(m)));
   }
   // tutto controllato: solo ora si scrive, dopo una copia di sicurezza
   if(!process.env.STREAMDECK_PROFILI){const b=path.join(process.env.USERPROFILE,'Documents','StreamDeck-backup',new Date().toISOString().replace(/[:.]/g,'-'));fs.cpSync(BASE,b,{recursive:true});console.log('Backup:',b)}

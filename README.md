@@ -3,7 +3,7 @@
 Icone animate per Stream Deck +, disegnate in codice: 26 tasti in due set.
 
 - **Classico**: ogni icona ha i suoi colori.
-- **Penumbra**: ispirato al tema Steam [Penumbra](https://github.com/nonsonoAxel/Penumbra). Tasti pieni con la sua palette: viola per le azioni, scuro per il sistema, verde attivo, rosso mutato. La prima versione, con un'eclissi dietro ogni icona, è nel tag `penumbra-eclissi`.
+- **Penumbra**: ispirato al tema Steam [Penumbra](https://github.com/nonsonoAxel/Penumbra). Tasti pieni con la sua palette: viola scuro per le azioni (quello normale sullo Stream Deck sembra blu), viola-blu per Discord, scuro per il sistema, verde attivo, rosso mutato. La prima versione, con un'eclissi dietro ogni icona, è nel tag `penumbra-eclissi`.
 
 | Icona | Classico | Penumbra | Animazione |
 |---|:-:|:-:|---|
@@ -48,6 +48,7 @@ Con l'app Stream Deck chiusa:
 ```
 npm run installa               # set Penumbra
 npm run installa -- classico   # set classico
+npm run installa -- penumbra uscita   # solo le icone con "uscita" nel nome
 ```
 Vale per il profilo "Axel": la mappa dei tasti è in `src/installa.js`. Prima di scrivere salva una copia dei profili in `Documenti\StreamDeck-backup`. I titoli vengono nascosti, non cancellati.
 

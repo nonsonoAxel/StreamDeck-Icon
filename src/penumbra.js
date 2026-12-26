@@ -1,7 +1,10 @@
 // Set "Penumbra": tasti pieni nella palette del tema. Viola = azione, scuro = sistema, verde = attivo, rosso = mutato.
 const {TAU,sin,cos,cl,seg,eio,eo,bump,mix,f,shake,mic,band,cups,slashed}=require('./base');
 const G=require('./glifi'),{at,mixHex}=G;
-const V='#6D28D9',ROSSO='#E5304F',ROSSO_VIVO='#FF4D6A',VERDE='#12A05C',FG='#F2F5FA',DISCO='#15121F',BUIO='#1C1F28',LILLA='#C99BFF';
+// Sullo schermo dello Stream Deck i viola tendono al blu: questi sono piu' scuri e piu' rossi apposta.
+const V='#56127A',ROSSO='#E5304F',ROSSO_VIVO='#FF4D6A',VERDE='#12A05C',FG='#F2F5FA',DISCO='#15121F',BUIO='#1C1F28',LILLA='#D9A0F2';
+// I tasti Discord invece restano sul viola-blu, vicino al suo colore
+const DISCORD='#6D28D9',LILLA_D='#C99BFF';
 // tasto pieno: c colore di sfondo, disegno ingrandito per riempire il tasto
 const tasto=(t,{c=V},dentro)=>`<rect width="144" height="144" fill="${c}"/><g transform="translate(72 72) scale(1.3) translate(-72 -72)">${dentro}</g>`;
 const con=(sec,fn)=>Object.assign(fn,{sec});
@@ -28,14 +31,14 @@ module.exports={
   return tasto(t,{e:.55+.5*b,giro:-.36+eio(t)},`<g transform="translate(54 72) scale(${f(1+.09*b)}) translate(-54 -72)"><path d="M41 53v38l31-19Z" fill="${FG}" stroke="${FG}" stroke-width="8" stroke-linejoin="round"/></g>${bar(84,h(.1,5))}${bar(100,h(.55,7))}`)},
  rec:con(4,t=>tasto(t,{c:BUIO},at(.8,G.rec(t,{ac:'#FF4D5E',traccia:'#3A2A38'})))),
  discord_mic_attivo(t){const w=k=>{const p=((t*2-k*.17)%1+1)%1;return f(.18+.82*Math.pow(sin(Math.PI*cl(p/.75)),2))};
-  return tasto(t,{},at(.74,`${mic}<g stroke="${LILLA}" stroke-width="6.5" ${T}><path d="M36 48a26 26 0 0 0 0 26M108 48a26 26 0 0 1 0 26" opacity="${w(0)}"/><path d="M24 40a44 44 0 0 0 0 42M120 40a44 44 0 0 1 0 42" opacity="${w(1)}"/></g>`,72,71))},
+  return tasto(t,{c:DISCORD,},at(.74,`${mic}<g stroke="${LILLA_D}" stroke-width="6.5" ${T}><path d="M36 48a26 26 0 0 0 0 26M108 48a26 26 0 0 1 0 26" opacity="${w(0)}"/><path d="M24 40a44 44 0 0 0 0 42M120 40a44 44 0 0 1 0 42" opacity="${w(1)}"/></g>`,72,71))},
  discord_mic_mutato:t=>tasto(t,muto(t),barrato(t,mic,'m')),
  discord_audio_attivo(t){const b=batti(t,4);
-  const bars=[[63,3,.1],[72,5,.4],[81,4,.75]].map(([x,n,p])=>{const h=8+22*(sin(TAU*(n*t+p))*.5+.5);return `<rect x="${x-3}" y="${f(88-h/2)}" width="6" height="${f(h)}" rx="3" fill="${LILLA}"/>`}).join('');
-  return tasto(t,{e:.5+.5*b},at(.8,`<g transform="rotate(${f(5*sin(TAU*t*2))} 72 96)">${band}${cups(2.5*b)}</g>${bars}`,72,76))},
+  const bars=[[63,3,.1],[72,5,.4],[81,4,.75]].map(([x,n,p])=>{const h=8+22*(sin(TAU*(n*t+p))*.5+.5);return `<rect x="${x-3}" y="${f(88-h/2)}" width="6" height="${f(h)}" rx="3" fill="${LILLA_D}"/>`}).join('');
+  return tasto(t,{c:DISCORD,e:.5+.5*b},at(.8,`<g transform="rotate(${f(5*sin(TAU*t*2))} 72 96)">${band}${cups(2.5*b)}</g>${bars}`,72,76))},
  discord_audio_mutato:t=>tasto(t,muto(t),barrato(t,band+cups(0),'h',5,17)),
  discord_stream_off(t){const o=eio(seg(t,.3,.48)),n=eo(seg(t,.5,.72)),x=t<.49?o*66:-66*(1-n);
-  return tasto(t,{e:.5+.6*bump(t,.4,.7)},at(.76,`${monitor}<clipPath id="c"><rect x="28" y="34" width="88" height="60" rx="10"/></clipPath><g clip-path="url(#c)"><g transform="translate(${f(x-4*bump(t,.18,.34))} ${f(-Math.abs(x)*.12)})"><path d="M54 80c0-14 7-21 19-21h6" stroke="#9333EA" stroke-width="9" ${T}/><path d="M78 45l17 14-17 14Z" fill="#9333EA" stroke="#9333EA" stroke-width="4" stroke-linejoin="round"/></g></g>`,72,74))},
+  return tasto(t,{c:DISCORD,e:.5+.6*bump(t,.4,.7)},at(.76,`${monitor}<clipPath id="c"><rect x="28" y="34" width="88" height="60" rx="10"/></clipPath><g clip-path="url(#c)"><g transform="translate(${f(x-4*bump(t,.18,.34))} ${f(-Math.abs(x)*.12)})"><path d="M54 80c0-14 7-21 19-21h6" stroke="#9333EA" stroke-width="9" ${T}/><path d="M78 45l17 14-17 14Z" fill="#9333EA" stroke="#9333EA" stroke-width="4" stroke-linejoin="round"/></g></g>`,72,74))},
  discord_stream_live(t){const w=k=>{const p=((t*2-k*.18)%1+1)%1;return f(.2+.8*Math.pow(sin(Math.PI*cl(p/.8)),2))};
   const arc=(r,o)=>{const c=r*cos(.8),s=r*sin(.8);return `<path opacity="${o}" d="M${f(72-c)} ${f(64-s)}A${r} ${r} 0 0 0 ${f(72-c)} ${f(64+s)}M${f(72+c)} ${f(64-s)}A${r} ${r} 0 0 1 ${f(72+c)} ${f(64+s)}"/>`};
   return tasto(t,{c:VERDE,e:.55+.5*batti(t,2),giro:-.36+t},at(.76,`${monitor}<circle cx="72" cy="64" r="7.5" fill="#0C9A5B"/><g stroke="#0C9A5B" stroke-width="6.5" ${T}>${arc(18,w(0))}${arc(31,w(1))}</g>`,72,74))},
@@ -51,9 +54,9 @@ module.exports={
   const a=(-225+270*v)*Math.PI/180;
   return tasto(t,{c:BUIO},s+`<path d="M72 76L${f(72+25*cos(a))} ${f(76+25*sin(a))}" stroke="${FG}" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="76" r="8" fill="${FG}"/>`)},
  uscita_cuffie(t){const p=batti(t,2),k=(t*2)%1;
-  return tasto(t,{e:.45+.5*p},at(.74,`<g transform="rotate(${f(4.5*sin(TAU*t*2))} 66 116)"><path d="M50 110V94C40 86 36 76 36 66C36 48 50 35 68 35C87 35 98 48 99 63L106 75c1 2 0 5-3 5h-4v10a8 8 0 0 1-8 8H83v12Z" fill="${FG}" stroke="${FG}" stroke-width="4" stroke-linejoin="round"/><path d="M64 34V54" stroke="#9333EA" stroke-width="11"/><circle cx="64" cy="67" r="${f(mix(14,30,eo(k)))}" fill="none" stroke="#9333EA" stroke-width="4" opacity="${f(.7*(1-k))}"/><circle cx="64" cy="67" r="${f(11+1.5*p)}" fill="${FG}" stroke="#9333EA" stroke-width="8"/></g>`,70,73))},
- uscita_casse(t){const sp=(x,ph)=>{const b=Math.pow(Math.max(0,cos(TAU*(t*4+ph))),2);return `<g transform="translate(${x} ${f(-3*b)})"><rect x="-19" y="36" width="38" height="74" rx="9" fill="${FG}"/><circle cy="54" r="${f(6+.8*b)}" fill="#9333EA"/><circle cy="86" r="${f(9.5+2*b)}" fill="${FG}" stroke="#9333EA" stroke-width="7"/></g>`};
-  return tasto(t,{e:.45+.5*batti(t,8)},at(.78,sp(49,0)+sp(95,.5),72,73))},
+  return tasto(t,{},at(.74,`<g transform="rotate(${f(4.5*sin(TAU*t*2))} 66 116)"><path d="M50 110V94C40 86 36 76 36 66C36 48 50 35 68 35C87 35 98 48 99 63L106 75c1 2 0 5-3 5h-4v10a8 8 0 0 1-8 8H83v12Z" fill="${FG}" stroke="${FG}" stroke-width="4" stroke-linejoin="round"/><path d="M64 34V54" stroke="#7A1FA8" stroke-width="11"/><circle cx="64" cy="67" r="${f(mix(14,30,eo(k)))}" fill="none" stroke="#7A1FA8" stroke-width="4" opacity="${f(.7*(1-k))}"/><circle cx="64" cy="67" r="${f(11+1.5*p)}" fill="${FG}" stroke="#7A1FA8" stroke-width="8"/></g>`,70,73))},
+ uscita_casse(t){const sp=(x,ph)=>{const b=Math.pow(Math.max(0,cos(TAU*(t*4+ph))),2);return `<g transform="translate(${x} ${f(-3*b)})"><rect x="-19" y="36" width="38" height="74" rx="9" fill="${FG}"/><circle cy="54" r="${f(6+.8*b)}" fill="#7A1FA8"/><circle cy="86" r="${f(9.5+2*b)}" fill="${FG}" stroke="#7A1FA8" stroke-width="7"/></g>`};
+  return tasto(t,{},at(.78,sp(49,0)+sp(95,.5),72,73))},
  task_manager(t){
   const H=27,y0=32,grow=eio(seg(t,.12,.38)),kill=eo(seg(t,.46,.56)),up=eio(seg(t,.58,.74)),e=eio(seg(t,.74,.98)),b=[56,40,64,46],to=[56,64,46,40];
   const row=(y,w,c,o,x='')=>`<g opacity="${f(o)}"><rect x="14" y="${f(y-9.5)}" width="19" height="19" rx="6" fill="${c}"/><rect x="41" y="${f(y-6.5)}" width="89" height="13" rx="6.5" fill="#2D3340"/><rect x="41" y="${f(y-6.5)}" width="${f(w)}" height="13" rx="6.5" fill="${c}"/>${x}</g>`;
@@ -62,9 +65,9 @@ module.exports={
   if(t<.58){const y=y0+H,c=mixHex(LILLA,ROSSO_VIVO,grow);s+=`<g transform="translate(${f((grow>.9&&!kill?2*sin(t*TAU*18):0)+30*kill)} 0)">${row(y,mix(b[1],89,grow),c,1-kill,grow>.6?`<path d="M19 ${y-4.5}l9 9m0-9l-9 9" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="${f(seg(grow,.6,1))}"/>`:'')}</g>`}
   const q=grow*(1-eio(seg(t,.5,.66)));
   return tasto(t,{c:BUIO},at(.66,s,72,72.5))},
- show_desktop:con(4,t=>{const s=eo(seg(t,.34,.52))*(1-eio(seg(t,.74,.9)));return tasto(t,{c:BUIO},at(.73,G.desktop(t,{fg:FG,carta:'#E9E4F7',w1:'#9333EA',w2:'#C084FC',w3:'#6D5BD0',cielo1:'#0D0A16',cielo2:'#4A2380',monte:'#241539',colle:'#170E26',barra:'#0B0812',
+ show_desktop:con(4,t=>{const s=eo(seg(t,.34,.52))*(1-eio(seg(t,.74,.9)));return tasto(t,{c:BUIO},at(.73,G.desktop(t,{fg:FG,carta:'#E9E4F7',w1:'#7A1FA8',w2:'#D9A0F2',w3:'#9C4FC0',cielo1:'#0D0A16',cielo2:'#4A2380',monte:'#241539',colle:'#170E26',barra:'#0B0812',
   astro:(x,y,s)=>`<circle cx="${x}" cy="${y}" r="17" fill="${LILLA}" opacity="${f(.15+.35*s)}"/><circle cx="${x}" cy="${y}" r="13" fill="#fff"/><circle cx="${x}" cy="${y}" r="10.5" fill="#07060C"/>`}),72,73))}),
- hdr_on(t){const st=['#C99BFF','#FF7AC8','#FFB35C','#5BE8A5','#5CCBFF','#C99BFF'].map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join(''),o=-220*t;
+ hdr_on(t){const st=['#D9A0F2','#FF7AC8','#FFB35C','#5BE8A5','#5CCBFF','#D9A0F2'].map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join(''),o=-220*t;
   return tasto(t,{c:BUIO},`<defs><linearGradient id="arc" gradientUnits="userSpaceOnUse" x1="${f(o)}" y1="0" x2="${f(o+220)}" y2="0" spreadMethod="repeat">${st}</linearGradient></defs>`+at(.76,`<path d="${HDR}" stroke="url(#arc)" stroke-width="10.5" ${T}/>`,72.5,72))},
  // spento: la scritta si schiarisce appena, ogni tanto
  hdr_off:t=>tasto(t,{c:BUIO},at(.76,`<path d="${HDR}" stroke="${mixHex('#4A5160','#8A93A5',bump(t,.3,.7))}" stroke-width="10.5" ${T}/>`,72.5,72)),
@@ -78,5 +81,5 @@ module.exports={
   return tasto(t,{c:BUIO},at(.61,`<g transform="translate(${f(hot>.6?1.4*sin(t*TAU*20):0)} 0)"><path d="M9 38H15V112" stroke="${FG}" stroke-width="7" ${T}/><rect x="34" y="104" width="46" height="11" rx="3" fill="#FFC82C"/><rect x="19" y="40" width="114" height="64" rx="11" fill="#14121D" stroke="${FG}" stroke-width="6"/>${ventola(50,72,22,a,c)}${ventola(103,72,22,a,c)}</g>`,71,75))},
 };
 // ---- manopole: fondo nel colore del canale ----
-for(const [n,g,c,fg] of [['giochi','gamepad','#E5304F',FG],['chat_vocali','chat','#FFC82C','#241C05'],['browser','globo','#7C3AED',FG],['musica','nota','#DB3F98',FG]])
+for(const [n,g,c,fg] of [['giochi','gamepad','#E5304F',FG],['chat_vocali','chat','#FFC82C','#241C05'],['browser','globo','#7D1FA6',FG],['musica','nota','#DB3F98',FG]])
  module.exports['manopola_'+n]=t=>tasto(t,{c},at(.72,G[g](t,{fg,bg:c}),72,73));
