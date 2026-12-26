@@ -26,4 +26,4 @@ const slashed=(t,glyph,id,o=0,gap=20)=>{
   return `<g transform="rotate(${f(r)} 72 72)"><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="144" height="144"><rect width="144" height="144" fill="#fff"/>${L(gap+3*p,'#000')}</mask><g mask="url(#${id})">${glyph}</g>${L(8+2*p,'#fff')}</g>`};
 
 
-module.exports={TAU,sin,cos,cl,seg,eio,eo,bump,mix,f,shake,clydePath,discord,BL,W,mic,band,cups,slashed};
+module.exports={TAU,RD,GR,sin,cos,cl,seg,eio,eo,bump,mix,f,shake,clydePath,discord,BL,W,mic,band,cups,slashed};

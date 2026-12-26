@@ -16,14 +16,16 @@ if(isMainThread){
   const {Resvg}=require('@resvg/resvg-js'),sharp=require('sharp');sharp.concurrency(1);
   parentPort.on('message',async job=>{
     if(!job)return parentPort.close();
-    const [s,n]=job,fn=require('./'+s)[n],N=Math.round((fn.sec||3)*FPS),fr=[];
+    const [s,n]=job,fn=require('./'+s)[n],N=Math.round((fn.sec||3)*FPS),fr=[],px=s==='penumbra'?288:432; // la corona sfocata non guadagna nulla oltre 2x
     for(let i=0;i<N;i++){
       const body=fn(i/N,i);if(/NaN|undefined/.test(body))throw new Error(`${s}/${n}: valore non valido al fotogramma ${i}`);
-      const r=new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 144 144">${body}</svg>`,{font:{loadSystemFonts:false}}).render();
+      const r=new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 144 144">${body}</svg>`,{font:{loadSystemFonts:false}}).render();
       fr.push(await sharp(r.asPng()).resize(144,144,{kernel:'lanczos3'}).removeAlpha().png({compressionLevel:1}).toBuffer());
     }
     const out=path.join(DIR,s,n+'.webp');
     await sharp(fr,{join:{animated:true}}).webp({...(s==='classico'?{lossless:true}:{quality:92,smartSubsample:true}),loop:0,delay:fr.map(()=>1000/FPS),effort:4}).toFile(out);
+    // le manopole hanno anche una versione fissa
+    if(n.startsWith('manopola_'))fs.writeFileSync(path.join(DIR,s,n+'.png'),fr[0]);
     const m=await sharp(out,{animated:true}).metadata();
     parentPort.postMessage(`${s}/${n} ${m.width}x${m.pageHeight} ${m.pages}/${N} fotogrammi, ${Math.round(fs.statSync(out).size/1024)} KB`);
   });

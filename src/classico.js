@@ -1,5 +1,5 @@
 // Set "Classico": ogni funzione disegna un fotogramma (t = 0..1, i = numero fotogramma)
-const B=require('./base');const {TAU,sin,cos,cl,seg,eio,eo,bump,mix,f,shake,clydePath,discord,BL,W,mic,band,cups,slashed}=B;
+const B=require('./base');const {RD,GR,TAU,sin,cos,cl,seg,eio,eo,bump,mix,f,shake,clydePath,discord,BL,W,mic,band,cups,slashed}=B;
 const HDR='M22 52V92M22 72H45M45 52V92M60 52V92M60 52H68C82 52 87 60 87 72S82 92 68 92H60M102 92V52H112C126 52 126 74 112 74H102M112 74L123 92';
 const P1='#B266FF',PB='#4F3D66',P2='#7D51A8';
 const BG='#0B0E14';
@@ -194,3 +194,17 @@ shure_acceso(t){
   <rect x="18" y="36" width="116" height="64" rx="10" fill="#1C2433" stroke="#C9D3E0" stroke-width="5"/>${fan(49)}${fan(103)}</g>`},
 
 };
+
+// ---- Versioni nuove ----
+const G=require('./glifi');
+const con=(sec,fn)=>Object.assign(fn,{sec});
+const sfondo=c=>`<rect width="144" height="144" fill="${c}"/>`;
+const X=module.exports;
+X.pc=con(5,t=>sfondo('#4F3D66')+G.faccia(t,{ac:'#B266FF',fg:'#EAD6FF',schermo:'#2A1F3A',blu:'#1277D9'}));
+// spostato in basso: in alto c'e' il titolo F9
+X.rec=con(4,t=>sfondo('#150D12')+`<g transform="translate(0 9)">${G.rec(t,{ac:'#FF3B41',traccia:'#43222A'})}</g>`);
+X.show_desktop=con(4,t=>`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDFF"/><stop offset="1" stop-color="#FF8AD8"/></linearGradient></defs>${sfondo('url(#g)')}`+
+  G.desktop(t,{fg:'#fff',carta:'#fff',w1:'#7C5CFF',w2:'#FF5C8A',w3:'#1FB6FF',cielo1:'#2B3A8C',cielo2:'#FF9E7A',monte:'#4B3B8F',colle:'#2B2560',barra:'#17143A',
+  astro:(x,y,s)=>`<circle cx="${x}" cy="${y}" r="20" fill="#FFE27A" opacity="${f(.3*s)}"/><circle cx="${x}" cy="${y}" r="13" fill="#FFE27A"/>`}));
+for(const [n,g,c,fg] of [['giochi','gamepad','#F0474C','#fff'],['chat_vocali','chat','#FFCF1F','#2A2100'],['browser','globo','#9B5CFF','#fff'],['musica','nota','#F255B8','#fff']])
+  X['manopola_'+n]=t=>sfondo(c)+G.at(.92,G[g](t,{fg,bg:c}));
