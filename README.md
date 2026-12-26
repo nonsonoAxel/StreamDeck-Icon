@@ -67,4 +67,4 @@ npm run striscia                 # sfondo della striscia touch
 | `src/classico.js`, `src/penumbra.js` | una funzione per icona |
 | `src/build.js` | crea le WebP 144x144 a 25 fotogrammi al secondo |
 
-Il logo Discord sullo sfondo delle icone classiche è un marchio di Discord e viene dal suo plugin Elgato: da togliere se il repo diventa pubblico.
+Il logo Discord sullo sfondo delle icone classiche è un marchio di Discord e viene dal suo plugin Elgato. Progetto personale, non affiliato a Discord o Elgato.
