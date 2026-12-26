@@ -3,7 +3,7 @@
 Icone animate per Stream Deck +, disegnate in codice: 26 tasti in due set.
 
 - **Classico**: ogni icona ha i suoi colori.
-- **Penumbra**: ispirato al tema Steam [Penumbra](https://github.com/nonsonoAxel/Penumbra). Ogni tasto è un'eclissi e il colore della corona dice lo stato: viola normale, verde attivo, rosso mutato o sotto sforzo.
+- **Penumbra**: ispirato al tema Steam [Penumbra](https://github.com/nonsonoAxel/Penumbra). Tasti pieni con la sua palette: viola per le azioni, scuro per il sistema, verde attivo, rosso mutato. La prima versione, con un'eclissi dietro ogni icona, è nel tag `penumbra-eclissi`.
 
 | Icona | Classico | Penumbra | Animazione |
 |---|:-:|:-:|---|
@@ -39,7 +39,7 @@ Sfondo per la striscia touch (800x100), set Penumbra:
 <img src="icone/penumbra/sfondo_striscia.png" width="800">
 
 ## Usarle
-Nell'app Stream Deck seleziona il tasto, clicca la freccetta sull'icona e scegli "Imposta da file". I tasti con due stati vogliono un'icona per stato. Il set Penumbra è pensato senza titolo: disattivalo sul tasto.
+Nell'app Stream Deck seleziona il tasto, clicca la freccetta sull'icona e scegli "Imposta da file". I tasti con due stati vogliono un'icona per stato. Il set Penumbra riempie il tasto: meglio disattivare il titolo.
 
 Le manopole hanno anche un `.png` fisso.
 
