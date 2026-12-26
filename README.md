@@ -43,6 +43,14 @@ Nell'app Stream Deck seleziona il tasto, clicca la freccetta sull'icona e scegli
 
 Le manopole hanno anche un `.png` fisso.
 
+## Installarle tutte insieme
+Con l'app Stream Deck chiusa:
+```
+npm run installa               # set Penumbra
+npm run installa -- classico   # set classico
+```
+Vale per il profilo "Axel": la mappa dei tasti è in `src/installa.js`. Prima di scrivere salva una copia dei profili in `Documenti\StreamDeck-backup`. I titoli vengono nascosti, non cancellati.
+
 ## Rigenerarle
 ```
 npm install

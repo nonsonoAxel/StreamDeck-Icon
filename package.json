@@ -5,7 +5,8 @@
   "description": "Icone animate per Stream Deck, disegnate in codice",
   "scripts": {
     "build": "node src/build.js",
-    "striscia": "node src/striscia.js"
+    "striscia": "node src/striscia.js",
+    "installa": "node src/installa.js"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
